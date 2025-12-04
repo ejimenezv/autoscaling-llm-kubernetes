@@ -1,0 +1,74 @@
+================================================================================
+                    ENTREGA DE PROYECTO - DISEÑO DE INFRAESTRUCTURA ESCALABLE
+================================================================================
+
+Curso: Diseño de Infraestructura Escalable - BSG Institute
+Estudiante: Enrique Jiménez Vázquez
+Proyecto: LLM Autoscalable sobre Kubernetes (EKS)
+
+================================================================================
+                              REPOSITORIO DEL PROYECTO
+================================================================================
+
+El proyecto completo se encuentra en el siguiente repositorio de GitHub:
+
+    https://github.com/ejimenezv/autoscaling-llm-kubernetes
+
+================================================================================
+                              PUNTO DE INICIO
+================================================================================
+
+Por favor, comience revisando el archivo README.md en la raíz del repositorio.
+Este archivo contiene:
+
+    - Video de demostración del proyecto funcionando
+    - Resumen ejecutivo con los logros principales
+    - Documentación completa de los 12 componentes requeridos
+    - Enlaces a toda la documentación detallada
+
+================================================================================
+                              CONTENIDO DEL REPOSITORIO
+================================================================================
+
+El repositorio incluye:
+
+    /docs/                  - Documentación completa del proyecto
+        01-case-definition.md       - Definición del caso de uso y KPIs
+        02-model-selection.md       - Selección del modelo e infraestructura
+        03-llm-patterns.md          - Patrones de diseño LLM
+        04-architecture.md          - Arquitectura del sistema
+        05-cost-analysis.md         - Análisis de costos
+        06-observability.md         - Observabilidad (Prometheus/Grafana)
+        07-user-guide.md            - Guía de usuario de la API
+        08-admin-guide.md           - Guía de administración
+        09-final-report.md          - Reporte final
+
+    /infrastructure/terraform/  - Infraestructura como código (Terraform)
+    /docker/                    - Dockerfiles para API Gateway y LLM Server
+    /kubernetes/                - Manifiestos de Kubernetes
+    /helm/                      - Helm chart para despliegue
+    /.github/workflows/         - Pipeline CI/CD (GitHub Actions)
+    /load-tests/                - Tests de carga con Locust
+    /scripts/                   - Scripts de automatización
+    /prompts/                   - Los 24 prompts utilizados con Claude Code
+    /examples/                  - Clientes de ejemplo (Python, JavaScript)
+
+================================================================================
+                              VIDEO DE DEMOSTRACIÓN
+================================================================================
+
+El video de demostración está disponible en:
+
+    https://youtu.be/D6R-V3VPdWo
+
+También está embebido en el README.md del repositorio.
+
+================================================================================
+                              NOTA IMPORTANTE
+================================================================================
+
+Este proyecto fue desarrollado utilizando Claude Code y la técnica de
+metaprompting. Los 24 prompts utilizados están documentados en la carpeta
+/prompts/ del repositorio, demostrando el proceso de desarrollo asistido por IA.
+
+================================================================================

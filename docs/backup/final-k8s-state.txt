@@ -1,0 +1,157 @@
+NAMESPACE      NAME                                                              READY   STATUS      RESTARTS        AGE
+gpu-operator   pod/gpu-feature-discovery-nph52                                   0/2     Init:0/2    0               120m
+gpu-operator   pod/gpu-feature-discovery-pf9f5                                   0/2     Init:0/2    0               4h48m
+gpu-operator   pod/gpu-operator-58dc77ccb5-wqjtr                                 1/1     Running     0               4d10h
+gpu-operator   pod/gpu-operator-node-feature-discovery-gc-5ff9bb7586-7rtxb       1/1     Running     0               4d10h
+gpu-operator   pod/gpu-operator-node-feature-discovery-master-54c596bb5d-bx65t   1/1     Running     0               4d10h
+gpu-operator   pod/gpu-operator-node-feature-discovery-worker-7k8ld              1/1     Running     0               120m
+gpu-operator   pod/gpu-operator-node-feature-discovery-worker-lcl6w              1/1     Running     0               4h48m
+gpu-operator   pod/gpu-operator-node-feature-discovery-worker-t2xpt              1/1     Running     0               4d9h
+gpu-operator   pod/gpu-operator-node-feature-discovery-worker-tkslr              1/1     Running     0               4d10h
+gpu-operator   pod/nvidia-cuda-validator-4s7bf                                   0/1     Completed   0               4h48m
+gpu-operator   pod/nvidia-cuda-validator-5dnzb                                   0/1     Completed   0               119m
+gpu-operator   pod/nvidia-dcgm-exporter-f7ttm                                    1/1     Running     0               4h48m
+gpu-operator   pod/nvidia-dcgm-exporter-rclf4                                    1/1     Running     0               120m
+gpu-operator   pod/nvidia-device-plugin-daemonset-cz75z                          0/2     Init:0/2    0               120m
+gpu-operator   pod/nvidia-device-plugin-daemonset-nj7gz                          0/2     Init:0/2    0               4h48m
+gpu-operator   pod/nvidia-operator-validator-df7l6                               1/1     Running     0               120m
+gpu-operator   pod/nvidia-operator-validator-jw5ht                               1/1     Running     0               4h48m
+kube-system    pod/aws-load-balancer-controller-759b847f54-5g2fk                 1/1     Running     0               4d10h
+kube-system    pod/aws-load-balancer-controller-759b847f54-tfgkn                 1/1     Running     0               4d10h
+kube-system    pod/aws-node-49hw7                                                2/2     Running     0               4d9h
+kube-system    pod/aws-node-6m8w4                                                2/2     Running     0               120m
+kube-system    pod/aws-node-jksz7                                                2/2     Running     0               4h49m
+kube-system    pod/aws-node-vzzql                                                2/2     Running     0               4d10h
+kube-system    pod/cluster-autoscaler-aws-cluster-autoscaler-89d465d4-9n459      1/1     Running     0               6h1m
+kube-system    pod/coredns-6887bf477b-2grmt                                      1/1     Running     0               4d10h
+kube-system    pod/coredns-6887bf477b-lvxrg                                      1/1     Running     0               4d10h
+kube-system    pod/ebs-csi-controller-7c7d85797d-6d2zs                           6/6     Running     0               4d10h
+kube-system    pod/ebs-csi-controller-7c7d85797d-rrtsm                           6/6     Running     0               4d10h
+kube-system    pod/ebs-csi-node-44qrc                                            3/3     Running     0               4d10h
+kube-system    pod/ebs-csi-node-gj9td                                            3/3     Running     0               120m
+kube-system    pod/ebs-csi-node-kh482                                            3/3     Running     0               4d9h
+kube-system    pod/ebs-csi-node-ttt56                                            3/3     Running     0               4h49m
+kube-system    pod/external-dns-64b7fb6fb6-mzhdx                                 1/1     Running     0               4d10h
+kube-system    pod/kube-proxy-7fpmf                                              1/1     Running     0               120m
+kube-system    pod/kube-proxy-rhq5b                                              1/1     Running     0               4d9h
+kube-system    pod/kube-proxy-sx9r2                                              1/1     Running     0               4h48m
+kube-system    pod/kube-proxy-xj2rg                                              1/1     Running     0               4d10h
+kube-system    pod/metrics-server-58765757dc-lkbrs                               1/1     Running     0               4d10h
+kube-system    pod/nvidia-device-plugin-daemonset-nsbnm                          1/1     Running     0               120m
+kube-system    pod/nvidia-device-plugin-daemonset-wm946                          1/1     Running     0               5h39m
+kube-system    pod/nvidia-device-plugin-daemonset-z26l2                          1/1     Running     0               5h39m
+kube-system    pod/nvidia-device-plugin-daemonset-zdntl                          1/1     Running     0               4h48m
+kube-system    pod/vpa-admission-controller-86565cbf67-h9bc5                     1/1     Running     0               4d9h
+kube-system    pod/vpa-recommender-54b848b8f5-54qg7                              1/1     Running     0               4d9h
+kube-system    pod/vpa-updater-fbc8d8bcb-d5chz                                   1/1     Running     0               4d9h
+llm-serving    pod/api-gateway-7b96d79ffb-4spm5                                  1/1     Running     0               4d8h
+llm-serving    pod/api-gateway-7b96d79ffb-lbz7r                                  1/1     Running     0               4d8h
+llm-serving    pod/vllm-server-5967dc7646-jvl75                                  1/1     Running     0               4h32m
+llm-serving    pod/vllm-server-5967dc7646-vnv76                                  1/1     Running     0               122m
+monitoring     pod/alertmanager-prometheus-kube-prometheus-alertmanager-0        2/2     Running     0               3h52m
+monitoring     pod/prometheus-grafana-55bc8778f9-s5pg9                           3/3     Running     5 (3h49m ago)   3h52m
+monitoring     pod/prometheus-kube-prometheus-operator-7445fdcc-n6r67            1/1     Running     0               3h52m
+monitoring     pod/prometheus-kube-state-metrics-6cdcddb75d-gbnkd                1/1     Running     0               3h52m
+monitoring     pod/prometheus-prometheus-kube-prometheus-prometheus-0            2/2     Running     0               3h52m
+monitoring     pod/prometheus-prometheus-node-exporter-cs6mc                     1/1     Running     0               3h52m
+monitoring     pod/prometheus-prometheus-node-exporter-f8vvr                     1/1     Running     0               3h52m
+monitoring     pod/prometheus-prometheus-node-exporter-flcll                     1/1     Running     0               120m
+monitoring     pod/prometheus-prometheus-node-exporter-g78rx                     0/1     Pending     0               3h52m
+
+NAMESPACE      NAME                                                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                        AGE
+default        service/kubernetes                                           ClusterIP   172.20.0.1       <none>        443/TCP                        4d10h
+gpu-operator   service/gpu-operator                                         ClusterIP   172.20.128.225   <none>        8080/TCP                       4d10h
+gpu-operator   service/nvidia-dcgm-exporter                                 ClusterIP   172.20.244.128   <none>        9400/TCP                       4d10h
+kube-system    service/aws-load-balancer-webhook-service                    ClusterIP   172.20.81.62     <none>        443/TCP                        4d10h
+kube-system    service/cluster-autoscaler-aws-cluster-autoscaler            ClusterIP   172.20.229.128   <none>        8085/TCP                       4d10h
+kube-system    service/eks-extension-metrics-api                            ClusterIP   172.20.34.152    <none>        443/TCP                        4d10h
+kube-system    service/external-dns                                         ClusterIP   172.20.91.212    <none>        7979/TCP                       4d10h
+kube-system    service/kube-dns                                             ClusterIP   172.20.0.10      <none>        53/UDP,53/TCP,9153/TCP         4d10h
+kube-system    service/metrics-server                                       ClusterIP   172.20.210.199   <none>        443/TCP                        4d10h
+kube-system    service/prometheus-kube-prometheus-coredns                   ClusterIP   None             <none>        9153/TCP                       3h52m
+kube-system    service/prometheus-kube-prometheus-kube-controller-manager   ClusterIP   None             <none>        10257/TCP                      3h52m
+kube-system    service/prometheus-kube-prometheus-kube-etcd                 ClusterIP   None             <none>        2381/TCP                       3h52m
+kube-system    service/prometheus-kube-prometheus-kube-proxy                ClusterIP   None             <none>        10249/TCP                      3h52m
+kube-system    service/prometheus-kube-prometheus-kube-scheduler            ClusterIP   None             <none>        10259/TCP                      3h52m
+kube-system    service/prometheus-kube-prometheus-kubelet                   ClusterIP   None             <none>        10250/TCP,10255/TCP,4194/TCP   4h5m
+kube-system    service/vpa-webhook                                          ClusterIP   172.20.230.61    <none>        443/TCP                        4d9h
+llm-serving    service/api-gateway                                          ClusterIP   172.20.217.25    <none>        80/TCP                         4d9h
+llm-serving    service/vllm-server                                          ClusterIP   172.20.104.164   <none>        8000/TCP                       4d9h
+monitoring     service/alertmanager-operated                                ClusterIP   None             <none>        9093/TCP,9094/TCP,9094/UDP     3h52m
+monitoring     service/prometheus-grafana                                   ClusterIP   172.20.19.220    <none>        80/TCP                         3h52m
+monitoring     service/prometheus-kube-prometheus-alertmanager              ClusterIP   172.20.33.35     <none>        9093/TCP,8080/TCP              3h52m
+monitoring     service/prometheus-kube-prometheus-operator                  ClusterIP   172.20.43.94     <none>        443/TCP                        3h52m
+monitoring     service/prometheus-kube-prometheus-prometheus                ClusterIP   172.20.217.165   <none>        9090/TCP,8080/TCP              3h52m
+monitoring     service/prometheus-kube-state-metrics                        ClusterIP   172.20.157.97    <none>        8080/TCP                       3h52m
+monitoring     service/prometheus-operated                                  ClusterIP   None             <none>        9090/TCP                       3h52m
+monitoring     service/prometheus-prometheus-node-exporter                  ClusterIP   172.20.12.83     <none>        9100/TCP                       3h52m
+
+NAMESPACE      NAME                                                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                                                          AGE
+gpu-operator   daemonset.apps/gpu-feature-discovery                        2         2         0       2            0           nvidia.com/gpu.deploy.gpu-feature-discovery=true                       20h
+gpu-operator   daemonset.apps/gpu-operator-node-feature-discovery-worker   4         4         4       4            4           <none>                                                                 4d10h
+gpu-operator   daemonset.apps/nvidia-dcgm-exporter                         2         2         2       2            2           nvidia.com/gpu.deploy.dcgm-exporter=true                               20h
+gpu-operator   daemonset.apps/nvidia-device-plugin-daemonset               2         2         0       2            0           nvidia.com/gpu.deploy.device-plugin=true                               20h
+gpu-operator   daemonset.apps/nvidia-device-plugin-mps-control-daemon      0         0         0       0            0           nvidia.com/gpu.deploy.device-plugin=true,nvidia.com/mps.capable=true   20h
+gpu-operator   daemonset.apps/nvidia-operator-validator                    2         2         2       2            2           nvidia.com/gpu.deploy.operator-validator=true                          20h
+kube-system    daemonset.apps/aws-node                                     4         4         4       4            4           <none>                                                                 4d10h
+kube-system    daemonset.apps/ebs-csi-node                                 4         4         4       4            4           kubernetes.io/os=linux                                                 4d10h
+kube-system    daemonset.apps/ebs-csi-node-windows                         0         0         0       0            0           kubernetes.io/os=windows                                               4d10h
+kube-system    daemonset.apps/kube-proxy                                   4         4         4       4            4           <none>                                                                 4d10h
+kube-system    daemonset.apps/nvidia-device-plugin-daemonset               4         4         4       4            4           <none>                                                                 5h39m
+monitoring     daemonset.apps/prometheus-prometheus-node-exporter          4         4         3       4            3           kubernetes.io/os=linux                                                 3h52m
+
+NAMESPACE      NAME                                                         READY   UP-TO-DATE   AVAILABLE   AGE
+gpu-operator   deployment.apps/gpu-operator                                 1/1     1            1           4d10h
+gpu-operator   deployment.apps/gpu-operator-node-feature-discovery-gc       1/1     1            1           4d10h
+gpu-operator   deployment.apps/gpu-operator-node-feature-discovery-master   1/1     1            1           4d10h
+kube-system    deployment.apps/aws-load-balancer-controller                 2/2     2            2           4d10h
+kube-system    deployment.apps/cluster-autoscaler-aws-cluster-autoscaler    1/1     1            1           4d10h
+kube-system    deployment.apps/coredns                                      2/2     2            2           4d10h
+kube-system    deployment.apps/ebs-csi-controller                           2/2     2            2           4d10h
+kube-system    deployment.apps/external-dns                                 1/1     1            1           4d10h
+kube-system    deployment.apps/metrics-server                               1/1     1            1           4d10h
+kube-system    deployment.apps/vpa-admission-controller                     1/1     1            1           4d9h
+kube-system    deployment.apps/vpa-recommender                              1/1     1            1           4d9h
+kube-system    deployment.apps/vpa-updater                                  1/1     1            1           4d9h
+llm-serving    deployment.apps/api-gateway                                  2/2     2            2           4d9h
+llm-serving    deployment.apps/vllm-server                                  2/2     2            2           4d9h
+monitoring     deployment.apps/prometheus-grafana                           1/1     1            1           3h52m
+monitoring     deployment.apps/prometheus-kube-prometheus-operator          1/1     1            1           3h52m
+monitoring     deployment.apps/prometheus-kube-state-metrics                1/1     1            1           3h52m
+
+NAMESPACE      NAME                                                                    DESIRED   CURRENT   READY   AGE
+gpu-operator   replicaset.apps/gpu-operator-58dc77ccb5                                 1         1         1       4d10h
+gpu-operator   replicaset.apps/gpu-operator-node-feature-discovery-gc-5ff9bb7586       1         1         1       4d10h
+gpu-operator   replicaset.apps/gpu-operator-node-feature-discovery-master-54c596bb5d   1         1         1       4d10h
+kube-system    replicaset.apps/aws-load-balancer-controller-759b847f54                 2         2         2       4d10h
+kube-system    replicaset.apps/cluster-autoscaler-aws-cluster-autoscaler-5994b6585b    0         0         0       4d8h
+kube-system    replicaset.apps/cluster-autoscaler-aws-cluster-autoscaler-67c894bfbc    0         0         0       4d10h
+kube-system    replicaset.apps/cluster-autoscaler-aws-cluster-autoscaler-89d465d4      1         1         1       6h1m
+kube-system    replicaset.apps/coredns-54d6f577c6                                      0         0         0       4d10h
+kube-system    replicaset.apps/coredns-6887bf477b                                      2         2         2       4d10h
+kube-system    replicaset.apps/ebs-csi-controller-7c7d85797d                           2         2         2       4d10h
+kube-system    replicaset.apps/external-dns-64b7fb6fb6                                 1         1         1       4d10h
+kube-system    replicaset.apps/metrics-server-58765757dc                               1         1         1       4d10h
+kube-system    replicaset.apps/vpa-admission-controller-86565cbf67                     1         1         1       4d9h
+kube-system    replicaset.apps/vpa-recommender-54b848b8f5                              1         1         1       4d9h
+kube-system    replicaset.apps/vpa-updater-fbc8d8bcb                                   1         1         1       4d9h
+llm-serving    replicaset.apps/api-gateway-7b456854f7                                  0         0         0       4d9h
+llm-serving    replicaset.apps/api-gateway-7b96d79ffb                                  2         2         2       4d8h
+llm-serving    replicaset.apps/vllm-server-56b97f86d6                                  0         0         0       5h3m
+llm-serving    replicaset.apps/vllm-server-5967dc7646                                  2         2         2       4h32m
+llm-serving    replicaset.apps/vllm-server-5bd89c4bbc                                  0         0         0       4h47m
+llm-serving    replicaset.apps/vllm-server-6c99766f88                                  0         0         0       5h9m
+llm-serving    replicaset.apps/vllm-server-7f65976f4c                                  0         0         0       4h53m
+llm-serving    replicaset.apps/vllm-server-8cc976599                                   0         0         0       4d9h
+llm-serving    replicaset.apps/vllm-server-dbfbfd695                                   0         0         0       4d8h
+monitoring     replicaset.apps/prometheus-grafana-55bc8778f9                           1         1         1       3h52m
+monitoring     replicaset.apps/prometheus-kube-prometheus-operator-7445fdcc            1         1         1       3h52m
+monitoring     replicaset.apps/prometheus-kube-state-metrics-6cdcddb75d                1         1         1       3h52m
+
+NAMESPACE    NAME                                                                    READY   AGE
+monitoring   statefulset.apps/alertmanager-prometheus-kube-prometheus-alertmanager   1/1     3h52m
+monitoring   statefulset.apps/prometheus-prometheus-kube-prometheus-prometheus       1/1     3h52m
+
+NAMESPACE     NAME                                                  REFERENCE                TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+llm-serving   horizontalpodautoscaler.autoscaling/api-gateway-hpa   Deployment/api-gateway   5%/70%, 48%/80%   2         5         2          4d9h
+llm-serving   horizontalpodautoscaler.autoscaling/vllm-server-hpa   Deployment/vllm-server   0%/70%, 54%/80%   1         2         2          4d9h
