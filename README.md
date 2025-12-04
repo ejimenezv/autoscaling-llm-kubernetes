@@ -3,8 +3,8 @@
 
 **Curso:** Diseño de Infraestructura Escalable - BSG Institute
 **Profesor:** Msc, PgP, Andrés Felipe Rojas Parra
-**Estudiante:** Ernesto Jiménez Villanueva
-**Fecha:** Diciembre 2024
+**Estudiante:** Enrique Jiménez Vázquez
+**Fecha:** Diciembre 2025
 
 ---
 
