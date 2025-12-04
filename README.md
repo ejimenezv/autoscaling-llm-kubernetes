@@ -8,6 +8,14 @@
 
 ---
 
+## Video de Demostración
+
+[![Video de Demostración del Proyecto](https://img.youtube.com/vi/D6R-V3VPdWo/maxresdefault.jpg)](https://youtu.be/D6R-V3VPdWo)
+
+**Ver demostración completa:** [https://youtu.be/D6R-V3VPdWo](https://youtu.be/D6R-V3VPdWo)
+
+---
+
 ## Introducción
 
 Este proyecto implementa una API de inferencia LLM (Large Language Model) escalable y lista para producción sobre Amazon Elastic Kubernetes Service (EKS). La solución utiliza **Mistral 7B Instruct v0.2** con cuantización INT8 servido mediante vLLM, con observabilidad completa, CI/CD automatizado y optimización de costos.
