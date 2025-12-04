@@ -1,0 +1,151 @@
+# =============================================================================
+# vLLM Server Deployment
+# =============================================================================
+# Deploys the vLLM inference server with GPU support
+# =============================================================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-server
+  namespace: llm-serving
+  labels:
+    app: vllm-server
+    component: inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-server
+  template:
+    metadata:
+      labels:
+        app: vllm-server
+        component: inference
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      # Priority class for LLM workloads
+      priorityClassName: llm-critical
+
+      # Service account (for any AWS integrations)
+      serviceAccountName: default
+
+      # Tolerations for GPU nodes
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"
+
+      # Node selector for GPU nodes
+      nodeSelector:
+        node.kubernetes.io/purpose: gpu
+
+      # Anti-affinity to spread pods across nodes
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: vllm-server
+                topologyKey: kubernetes.io/hostname
+
+      # Init container to check GPU availability
+      initContainers:
+        - name: check-gpu
+          image: nvidia/cuda:12.2.0-base-ubuntu22.04
+          command: ["nvidia-smi"]
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+
+      containers:
+        - name: vllm
+          image: 846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/llm-server:latest
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          # Environment variables from ConfigMap
+          envFrom:
+            - configMapRef:
+                name: llm-config
+
+          # HuggingFace token from secret
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hf-token
+                  key: token
+                  optional: true
+
+          # Resource requirements for GPU
+          # g5.xlarge has 16Gi RAM, reserve some for system/kubelet
+          resources:
+            requests:
+              memory: "12Gi"
+              cpu: "2"
+              nvidia.com/gpu: 1
+            limits:
+              memory: "14Gi"
+              cpu: "4"
+              nvidia.com/gpu: 1
+
+          # Liveness probe
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+
+          # Readiness probe
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          # Startup probe (model loading takes time)
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30  # Allow up to 5 minutes for startup
+
+          # Volume mounts
+          volumeMounts:
+            - name: model-cache
+              mountPath: /root/.cache/huggingface
+            - name: shm
+              mountPath: /dev/shm
+
+      volumes:
+        # Model cache volume (ephemeral)
+        - name: model-cache
+          emptyDir:
+            sizeLimit: 50Gi
+        # Shared memory for PyTorch
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+
+      # Termination grace period
+      terminationGracePeriodSeconds: 60

@@ -1,0 +1,30 @@
+# =============================================================================
+# Vertical Pod Autoscaler for vLLM
+# =============================================================================
+# Recommends optimal resource requests (set to Off mode - recommend only)
+# =============================================================================
+
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: vllm-server-vpa
+  namespace: llm-serving
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vllm-server
+
+  updatePolicy:
+    updateMode: "Off"  # Only recommend, don't auto-update
+
+  resourcePolicy:
+    containerPolicies:
+      - containerName: vllm
+        minAllowed:
+          cpu: "1"
+          memory: "8Gi"
+        maxAllowed:
+          cpu: "8"
+          memory: "32Gi"
+        controlledResources: ["cpu", "memory"]

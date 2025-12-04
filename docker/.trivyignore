@@ -1,0 +1,6 @@
+# Trivy ignore file for known acceptable vulnerabilities
+# Format: CVE-ID or package:CVE-ID
+
+# Example entries (uncomment if needed):
+# CVE-2023-XXXXX
+# package-name:CVE-2023-XXXXX

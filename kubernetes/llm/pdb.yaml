@@ -1,0 +1,16 @@
+# =============================================================================
+# Pod Disruption Budget for vLLM
+# =============================================================================
+# Ensures minimum availability during updates/maintenance
+# =============================================================================
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: vllm-server-pdb
+  namespace: llm-serving
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: vllm-server

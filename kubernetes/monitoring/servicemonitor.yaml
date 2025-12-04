@@ -1,0 +1,42 @@
+# ServiceMonitors for LLM Application
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vllm-server
+  namespace: monitoring
+  labels:
+    release: prometheus
+    app.kubernetes.io/part-of: llm-api
+spec:
+  selector:
+    matchLabels:
+      app: vllm-server
+  namespaceSelector:
+    matchNames:
+      - llm-serving
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: api-gateway
+  namespace: monitoring
+  labels:
+    release: prometheus
+    app.kubernetes.io/part-of: llm-api
+spec:
+  selector:
+    matchLabels:
+      app: api-gateway
+  namespaceSelector:
+    matchNames:
+      - llm-serving
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s

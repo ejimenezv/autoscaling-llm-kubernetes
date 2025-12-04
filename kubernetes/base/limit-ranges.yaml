@@ -1,0 +1,40 @@
+# =============================================================================
+# Limit Ranges
+# =============================================================================
+# Default resource limits for pods without explicit resource requests
+# =============================================================================
+
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: llm-serving-limits
+  namespace: llm-serving
+spec:
+  limits:
+    - default:
+        cpu: "500m"
+        memory: "512Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "128Mi"
+      type: Container
+    - max:
+        storage: "100Gi"
+      type: PersistentVolumeClaim
+
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: monitoring-limits
+  namespace: monitoring
+spec:
+  limits:
+    - default:
+        cpu: "500m"
+        memory: "512Mi"
+      defaultRequest:
+        cpu: "100m"
+        memory: "128Mi"
+      type: Container

@@ -1,0 +1,33 @@
+# =============================================================================
+# Kubernetes Namespaces
+# =============================================================================
+# Namespaces for LLM serving and monitoring components
+# =============================================================================
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-serving
+  labels:
+    name: llm-serving
+    purpose: llm-inference
+    istio-injection: disabled
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    name: monitoring
+    purpose: observability
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gpu-operator
+  labels:
+    name: gpu-operator
+    purpose: nvidia-gpu-management

@@ -1,0 +1,12 @@
+{{- if .Values.llmServer.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: vllm-server-pdb
+  namespace: {{ .Values.global.namespace }}
+spec:
+  minAvailable: {{ .Values.llmServer.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app: vllm-server
+{{- end }}

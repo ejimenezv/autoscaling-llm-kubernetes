@@ -1,0 +1,71 @@
+# =============================================================================
+# NVIDIA GPU Operator Helm Values
+# =============================================================================
+# Configuration for GPU management on EKS
+# =============================================================================
+
+# Operator configuration
+operator:
+  defaultRuntime: containerd
+
+# Driver configuration
+# Note: EKS GPU AMI includes pre-installed drivers
+driver:
+  enabled: false  # Drivers pre-installed on EKS GPU AMI
+
+# Toolkit configuration
+# Note: EKS GPU AMI includes pre-installed container toolkit
+toolkit:
+  enabled: false
+
+# Device plugin for GPU scheduling
+devicePlugin:
+  enabled: true
+  config:
+    name: device-plugin-config
+    default: any
+
+# DCGM Exporter for GPU metrics (Prometheus)
+dcgmExporter:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 15s
+    honorLabels: true
+    additionalLabels:
+      release: prometheus
+
+# GPU Feature Discovery
+gfd:
+  enabled: true
+
+# MIG (Multi-Instance GPU) Manager - not needed for A10G
+migManager:
+  enabled: false
+
+# Node Feature Discovery
+nfd:
+  enabled: true
+
+# Validator
+validator:
+  driver:
+    env:
+      - name: DISABLE_DEV_CHAR_SYMLINK_CREATION
+        value: "true"
+
+# MPS (Multi-Process Service) - optional for sharing GPU
+mps:
+  enabled: false
+
+# Sandbox workloads
+sandboxWorkloads:
+  enabled: false
+
+# vGPU Manager - not needed
+vgpuManager:
+  enabled: false
+
+# vGPU Device Manager - not needed
+vgpuDeviceManager:
+  enabled: false

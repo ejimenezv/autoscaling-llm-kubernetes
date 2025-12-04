@@ -1,0 +1,35 @@
+# Development environment values
+
+images:
+  llmServer:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/llm-server"
+    tag: "latest"
+  apiGateway:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/api-gateway"
+    tag: "latest"
+
+llmServer:
+  replicas: 1
+  resources:
+    requests:
+      memory: "12Gi"
+      cpu: "2"
+      nvidia.com/gpu: 1
+    limits:
+      memory: "14Gi"
+      cpu: "4"
+      nvidia.com/gpu: 1
+  hpa:
+    minReplicas: 1
+    maxReplicas: 2
+
+apiGateway:
+  replicas: 1
+  hpa:
+    minReplicas: 1
+    maxReplicas: 2
+
+ingress:
+  host: "llm-api.enjimenez.com"
+  tls:
+    certificateArn: "arn:aws:acm:us-east-1:846760064287:certificate/bd14933a-c23d-4c8a-b2e6-0f725cdfb829"

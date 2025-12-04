@@ -1,0 +1,16 @@
+# Deployment values with actual ECR URLs
+# Generated for deployment - do not commit secrets!
+
+images:
+  llmServer:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/llm-server"
+    tag: "latest"
+  apiGateway:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/api-gateway"
+    tag: "latest"
+
+ingress:
+  host: "llm-api.enjimenez.com"
+  tls:
+    enabled: true
+    certificateArn: "arn:aws:acm:us-east-1:846760064287:certificate/bd14933a-c23d-4c8a-b2e6-0f725cdfb829"

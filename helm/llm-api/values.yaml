@@ -1,0 +1,104 @@
+# Default values for llm-api
+
+# Global settings
+global:
+  namespace: llm-serving
+  createNamespace: false  # Set to true if namespace doesn't exist
+
+# Image configuration
+images:
+  llmServer:
+    repository: ""  # Set via --set or values file
+    tag: "latest"
+    pullPolicy: Always
+  apiGateway:
+    repository: ""  # Set via --set or values file
+    tag: "latest"
+    pullPolicy: Always
+
+# vLLM Server configuration
+llmServer:
+  enabled: true
+  replicas: 1
+
+  model:
+    name: "mistralai/Mistral-7B-Instruct-v0.2"
+    quantization: "none"  # Options: awq, gptq, squeezellm, none
+    maxModelLen: "4096"
+    gpuMemoryUtilization: "0.9"
+    maxNumBatchedTokens: "8192"
+    maxNumSeqs: "64"
+
+  resources:
+    requests:
+      memory: "12Gi"
+      cpu: "2"
+      nvidia.com/gpu: 1
+    limits:
+      memory: "14Gi"
+      cpu: "4"
+      nvidia.com/gpu: 1
+
+  nodeSelector:
+    node.kubernetes.io/purpose: gpu
+
+  tolerations:
+    - key: "nvidia.com/gpu"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+  hpa:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 2
+    targetCPUUtilization: 70
+
+  pdb:
+    enabled: true
+    minAvailable: 1
+
+# API Gateway configuration
+apiGateway:
+  enabled: true
+  replicas: 2
+
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilization: 70
+
+# Ingress configuration
+ingress:
+  enabled: true
+  className: alb
+  host: "llm-api.enjimenez.com"
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+  tls:
+    enabled: true
+    certificateArn: ""  # Set via --set
+
+# Monitoring
+monitoring:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 15s
+
+# Secrets
+secrets:
+  hfToken:
+    create: false
+    existingSecret: "hf-token"

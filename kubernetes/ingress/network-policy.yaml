@@ -1,0 +1,49 @@
+# =============================================================================
+# Network Policy for LLM Serving
+# =============================================================================
+# Restricts traffic flow within the llm-serving namespace
+# =============================================================================
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: llm-serving-policy
+  namespace: llm-serving
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+
+  ingress:
+    # Allow traffic from ALB (any source for simplicity)
+    - from: []
+      ports:
+        - protocol: TCP
+          port: 8080
+
+    # Allow internal namespace communication
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: llm-serving
+      ports:
+        - protocol: TCP
+          port: 8000
+        - protocol: TCP
+          port: 8080
+
+    # Allow Prometheus scraping from monitoring namespace
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              name: monitoring
+      ports:
+        - protocol: TCP
+          port: 8000
+        - protocol: TCP
+          port: 8080
+
+  egress:
+    # Allow all egress (for HuggingFace downloads, etc.)
+    - to: []

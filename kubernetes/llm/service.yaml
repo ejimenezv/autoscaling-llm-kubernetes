@@ -1,0 +1,26 @@
+# =============================================================================
+# vLLM Server Service
+# =============================================================================
+# Internal ClusterIP service for vLLM server
+# =============================================================================
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-server
+  namespace: llm-serving
+  labels:
+    app: vllm-server
+    component: inference
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8000"
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-server
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+      protocol: TCP

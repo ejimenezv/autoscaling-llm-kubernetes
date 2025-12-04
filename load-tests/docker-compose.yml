@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  locust:
+    build:
+      context: ./locust
+      dockerfile: Dockerfile
+    volumes:
+      - ./results:/mnt/locust/results
+    environment:
+      - LOCUST_HOST=${API_URL:-https://llm-api.enjimenez.com}
+      - LOCUST_USERS=${USERS:-10}
+      - LOCUST_SPAWN_RATE=${SPAWN_RATE:-2}
+      - LOCUST_RUN_TIME=${DURATION:-5m}
+    command: >
+      -f /mnt/locust/locustfile.py
+      --headless
+      --html /mnt/locust/results/report.html
+      --csv /mnt/locust/results/test
+    ports:
+      - "8089:8089"

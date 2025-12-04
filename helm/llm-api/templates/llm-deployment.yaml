@@ -1,0 +1,103 @@
+{{- if .Values.llmServer.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-server
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    {{- include "llm-api.llmServer.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.llmServer.replicas }}
+  selector:
+    matchLabels:
+      app: vllm-server
+  template:
+    metadata:
+      labels:
+        {{- include "llm-api.llmServer.labels" . | nindent 8 }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      priorityClassName: llm-critical
+      serviceAccountName: default
+      tolerations:
+        {{- toYaml .Values.llmServer.tolerations | nindent 8 }}
+      nodeSelector:
+        {{- toYaml .Values.llmServer.nodeSelector | nindent 8 }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: vllm-server
+                topologyKey: kubernetes.io/hostname
+      initContainers:
+        - name: check-gpu
+          image: nvidia/cuda:12.2.0-base-ubuntu22.04
+          command: ["nvidia-smi"]
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+      containers:
+        - name: vllm
+          image: "{{ .Values.images.llmServer.repository }}:{{ .Values.images.llmServer.tag }}"
+          imagePullPolicy: {{ .Values.images.llmServer.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: llm-config
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.hfToken.existingSecret }}
+                  key: token
+                  optional: true
+          resources:
+            {{- toYaml .Values.llmServer.resources | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          volumeMounts:
+            - name: model-cache
+              mountPath: /root/.cache/huggingface
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: model-cache
+          emptyDir:
+            sizeLimit: 50Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+      terminationGracePeriodSeconds: 60
+{{- end }}

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-config
+  namespace: {{ .Values.global.namespace }}
+data:
+  MODEL_NAME: {{ .Values.llmServer.model.name | quote }}
+  QUANTIZATION: {{ .Values.llmServer.model.quantization | quote }}
+  MAX_MODEL_LEN: {{ .Values.llmServer.model.maxModelLen | quote }}
+  GPU_MEMORY_UTILIZATION: {{ .Values.llmServer.model.gpuMemoryUtilization | quote }}
+  MAX_NUM_BATCHED_TOKENS: {{ .Values.llmServer.model.maxNumBatchedTokens | quote }}
+  MAX_NUM_SEQS: {{ .Values.llmServer.model.maxNumSeqs | quote }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+  namespace: {{ .Values.global.namespace }}
+data:
+  VLLM_HOST: "vllm-server"
+  VLLM_PORT: "8000"
+  LOG_LEVEL: "INFO"

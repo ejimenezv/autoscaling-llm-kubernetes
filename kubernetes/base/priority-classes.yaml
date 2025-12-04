@@ -1,0 +1,35 @@
+# =============================================================================
+# Pod Priority Classes
+# =============================================================================
+# Ensures critical workloads get scheduled first
+# =============================================================================
+
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: llm-critical
+globalDefault: false
+value: 1000000
+preemptionPolicy: PreemptLowerPriority
+description: "Critical priority for LLM serving pods"
+
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: llm-normal
+globalDefault: false
+value: 100000
+preemptionPolicy: PreemptLowerPriority
+description: "Normal priority for LLM related pods"
+
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: monitoring-high
+globalDefault: false
+value: 500000
+preemptionPolicy: PreemptLowerPriority
+description: "High priority for monitoring pods"

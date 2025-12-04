@@ -1,0 +1,24 @@
+# =============================================================================
+# Image References
+# =============================================================================
+# Central location for all container image references
+# Update these values when pushing new image versions
+# =============================================================================
+
+# To use these values, reference them in deployments or use kustomize
+# Example: image: ${LLM_SERVER_IMAGE}
+
+images:
+  llm-server:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/llm-server"
+    tag: "latest"
+    pullPolicy: "Always"
+
+  api-gateway:
+    repository: "846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/api-gateway"
+    tag: "latest"
+    pullPolicy: "Always"
+
+# Full image references:
+# llm-server: 846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/llm-server:latest
+# api-gateway: 846760064287.dkr.ecr.us-east-1.amazonaws.com/llm-eks-dev/api-gateway:latest

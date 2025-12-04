@@ -1,0 +1,187 @@
+# PrometheusRules for LLM Application Alerting
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: llm-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus
+    app.kubernetes.io/part-of: llm-api
+spec:
+  groups:
+    # LLM API Performance Alerts
+    - name: llm-api-performance
+      interval: 30s
+      rules:
+        # High Latency Alert - P99 latency exceeds threshold
+        - alert: LLMHighLatency
+          expr: histogram_quantile(0.99, rate(api_request_latency_seconds_bucket{endpoint="/v1/chat/completions"}[5m])) > 0.8
+          for: 2m
+          labels:
+            severity: warning
+            service: llm-api
+          annotations:
+            summary: "High API latency detected"
+            description: "P99 latency for chat completions is {{ $value | printf \"%.2f\" }}s, threshold is 800ms"
+            runbook_url: "https://github.com/your-org/runbooks/llm-high-latency"
+
+        # High Error Rate - More than 5% of requests failing
+        - alert: LLMHighErrorRate
+          expr: |
+            (
+              sum(rate(api_requests_total{namespace="llm-serving", status=~"5.."}[5m]))
+              /
+              sum(rate(api_requests_total{namespace="llm-serving"}[5m]))
+            ) > 0.05
+          for: 2m
+          labels:
+            severity: warning
+            service: llm-api
+          annotations:
+            summary: "High error rate on LLM API"
+            description: "Error rate is {{ $value | humanizePercentage }}, threshold is 5%"
+
+        # Request Queue Building Up
+        - alert: LLMRequestQueueHigh
+          expr: sum(vllm_num_requests_waiting) > 10
+          for: 5m
+          labels:
+            severity: warning
+            service: vllm
+          annotations:
+            summary: "vLLM request queue building up"
+            description: "{{ $value }} requests waiting in queue"
+
+    # LLM Pod Health Alerts
+    - name: llm-pod-health
+      interval: 30s
+      rules:
+        # Pod Restarts Alert
+        - alert: LLMPodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="llm-serving"}[10m]) > 3
+          for: 1m
+          labels:
+            severity: critical
+            service: llm-api
+          annotations:
+            summary: "LLM pod restarting frequently"
+            description: "Pod {{ $labels.pod }} has restarted {{ $value | printf \"%.0f\" }} times in 10 minutes"
+
+        # vLLM Pod Not Ready
+        - alert: VLLMNotReady
+          expr: |
+            kube_pod_status_ready{namespace="llm-serving", pod=~"vllm.*"} == 0
+          for: 5m
+          labels:
+            severity: critical
+            service: vllm
+          annotations:
+            summary: "vLLM server not ready"
+            description: "vLLM pod {{ $labels.pod }} is not ready for 5 minutes"
+
+        # API Gateway Pod Not Ready
+        - alert: APIGatewayNotReady
+          expr: |
+            kube_pod_status_ready{namespace="llm-serving", pod=~"api-gateway.*"} == 0
+          for: 2m
+          labels:
+            severity: warning
+            service: api-gateway
+          annotations:
+            summary: "API Gateway not ready"
+            description: "API Gateway pod {{ $labels.pod }} is not ready"
+
+        # Pod OOM Killed
+        - alert: LLMPodOOMKilled
+          expr: |
+            kube_pod_container_status_last_terminated_reason{namespace="llm-serving", reason="OOMKilled"} == 1
+          for: 0m
+          labels:
+            severity: critical
+            service: llm-api
+          annotations:
+            summary: "LLM pod was OOM killed"
+            description: "Container {{ $labels.container }} in pod {{ $labels.pod }} was OOM killed"
+
+    # GPU Health Alerts
+    - name: llm-gpu-health
+      interval: 30s
+      rules:
+        # GPU Memory High
+        - alert: GPUMemoryHigh
+          expr: |
+            (DCGM_FI_DEV_FB_USED / (DCGM_FI_DEV_FB_USED + DCGM_FI_DEV_FB_FREE)) > 0.95
+          for: 5m
+          labels:
+            severity: warning
+            service: gpu
+          annotations:
+            summary: "GPU memory usage high"
+            description: "GPU {{ $labels.gpu }} memory usage is above 95%"
+
+        # GPU Temperature High
+        - alert: GPUTemperatureHigh
+          expr: DCGM_FI_DEV_GPU_TEMP > 85
+          for: 5m
+          labels:
+            severity: warning
+            service: gpu
+          annotations:
+            summary: "GPU temperature high"
+            description: "GPU {{ $labels.gpu }} temperature is {{ $value }}°C"
+
+        # GPU Utilization Low (potential issue or waste)
+        - alert: GPUUtilizationLow
+          expr: |
+            DCGM_FI_DEV_GPU_UTIL < 10
+            and on() (sum(kube_pod_status_ready{namespace="llm-serving", pod=~"vllm.*"}) > 0)
+          for: 15m
+          labels:
+            severity: info
+            service: gpu
+          annotations:
+            summary: "GPU utilization very low"
+            description: "GPU {{ $labels.gpu }} utilization is only {{ $value }}% while vLLM is running"
+
+    # Infrastructure Alerts
+    - name: llm-infrastructure
+      interval: 30s
+      rules:
+        # No vLLM Pods Running
+        - alert: NoVLLMPods
+          expr: |
+            sum(kube_pod_status_phase{namespace="llm-serving", pod=~"vllm.*", phase="Running"}) == 0
+            or absent(kube_pod_status_phase{namespace="llm-serving", pod=~"vllm.*", phase="Running"})
+          for: 5m
+          labels:
+            severity: critical
+            service: vllm
+          annotations:
+            summary: "No vLLM pods running"
+            description: "There are no vLLM pods in Running state"
+
+        # API Gateway Replicas Below Desired
+        - alert: APIGatewayUnderReplicated
+          expr: |
+            kube_deployment_status_replicas_available{namespace="llm-serving", deployment="api-gateway"}
+            <
+            kube_deployment_spec_replicas{namespace="llm-serving", deployment="api-gateway"}
+          for: 5m
+          labels:
+            severity: warning
+            service: api-gateway
+          annotations:
+            summary: "API Gateway under-replicated"
+            description: "API Gateway has {{ $value }} available replicas, less than desired"
+
+        # PVC Almost Full
+        - alert: PVCAlmostFull
+          expr: |
+            (kubelet_volume_stats_used_bytes{namespace="llm-serving"} / kubelet_volume_stats_capacity_bytes{namespace="llm-serving"}) > 0.85
+          for: 5m
+          labels:
+            severity: warning
+            service: storage
+          annotations:
+            summary: "PVC almost full"
+            description: "PVC {{ $labels.persistentvolumeclaim }} is {{ $value | humanizePercentage }} full"
